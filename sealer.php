@@ -104,31 +104,31 @@ catch(PDOException $error){
         <h2 class="text-2xl font-extrabold">Produits</h2>
 
         <!-- Formulaire produit -->
-        <form action="ajoutr.php" method="post" enctype="multipart/form-data" class="mt-4 rounded-xl bg-white p-5 shadow">
+        <form action="ajouter-P.php" method="post" enctype="multipart/form-data" class="mt-4 rounded-xl bg-white p-5 shadow">
           <h3 class="text-lg font-bold">Ajouter / modifier un produit</h3>
           <input type="hidden" name="id" value="">
           <div class="mt-4 grid gap-4 sm:grid-cols-2">
             <div>
               <label for="p-nom" class="mb-1 block text-sm font-semibold">Nom du produit</label>
-              <input id="p-nom" name="nom" type="text" required minlength="3" maxlength="100"
+              <input id="p-nom" name="nom" type="text"  
                 class="w-full rounded-md border border-slate-300 px-3 py-2 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-300">
               <p class="mt-1 hidden text-sm text-red-600">Le nom doit contenir au moins 3 caractères.</p>
             </div>
             <div>
               <label for="p-prix" class="mb-1 block text-sm font-semibold">Prix (MAD)</label>
-              <input id="p-prix" name="prix" type="number" step="0.01" min="0" required
+              <input id="p-prix" name="prix" type="number" step="0.01" min="0" 
                 class="w-full rounded-md border border-slate-300 px-3 py-2 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-300">
               <p class="mt-1 hidden text-sm text-red-600">Le prix doit être un nombre positif.</p>
             </div>
             <div>
               <label for="p-quantite" class="mb-1 block text-sm font-semibold">Quantité en stock (pièces)</label>
-              <input id="p-quantite" name="quantite" type="number" step="1" min="0" required
+              <input id="p-quantite" name="quantite" type="number" step="1" min="0" 
                 class="w-full rounded-md border border-slate-300 px-3 py-2 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-300">
               <p class="mt-1 hidden text-sm text-red-600">La quantité doit être un nombre entier positif.</p>
             </div>
             <div>
               <label for="p-categorie" class="mb-1 block text-sm font-semibold">Catégorie</label>
-              <select id="p-categorie" name="categorie_id" required
+              <select id="p-categorie" name="categorie" 
                 class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-300">
            <?php foreach($categories as $categorie): ?>
             <option value="<?= $categorie->id ?>"><?= $categorie->nom ?></option>
@@ -143,7 +143,7 @@ catch(PDOException $error){
             </div>
             <div class="sm:col-span-2">
               <label for="p-description" class="mb-1 block text-sm font-semibold">Description</label>
-              <textarea id="p-description" name="description" rows="3" required
+              <textarea id="p-description" name="description" rows="3" 
                 class="w-full rounded-md border border-slate-300 px-3 py-2 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-300"></textarea>
             </div>
             <fieldset class="sm:col-span-2">
@@ -152,7 +152,7 @@ catch(PDOException $error){
 
                  <?php foreach($tages as $tage): ?>
                
-                       <label class="inline-flex items-center gap-2 text-sm"><input type="checkbox" name="tags[]" value="1" class="h-4 w-4 accent-orange-500"> <?= $tage->nom ?></label>
+                       <label class="inline-flex items-center gap-2 text-sm"><input type="checkbox" name="tags[]" value="<?= $tage->id ?>" class="h-4 w-4 accent-orange-500"> <?= $tage->nom ?></label>
 
               <?php endforeach ?>
                 
@@ -225,13 +225,18 @@ catch(PDOException $error){
         <h2 class="text-2xl font-extrabold">Catégories</h2>
         <div class="mt-4 grid gap-6 lg:grid-cols-3">
 
-          <form action="ajoutr.php" method="post" class="h-fit rounded-xl bg-white p-5 shadow">
+          <form action="ajouter-C.php" method="post" class="h-fit rounded-xl bg-white p-5 shadow">
+          
             <h3 class="text-lg font-bold">Ajouter / modifier</h3>
             <input type="hidden" name="id" value="">
             <label for="c-nom" class="mb-1 mt-4 block text-sm font-semibold">Nom de la catégorie</label>
             <input id="c-nom" name="nom" type="text" required minlength="2" maxlength="50"
               class="w-full rounded-md border border-slate-300 px-3 py-2 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-300">
             <p class="mt-1 hidden text-sm text-red-600">Le nom doit contenir au moins 2 caractères.</p>
+            <label for="c-description" class="mb-1 mt-4 block text-sm font-semibold">Description</label>
+            <textarea id="c-description" name="description" rows="3" required
+             class="w-full rounded-md border border-slate-300 px-3 py-2 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-300"></textarea>
+
             <button type="submit" class="mt-4 w-full rounded-md bg-orange-500 px-4 py-2 font-bold text-white hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-300 focus:ring-offset-2">Enregistrer</button>
           </form>
 
@@ -254,8 +259,11 @@ catch(PDOException $error){
                   <td class="px-4 py-3 font-semibold"><?= $categorie->nom ?></td>
                   <td class="px-4 py-3">
                     <div class="flex justify-end gap-2">
-                      <a href="categorie_modifier.php?id=3" class="rounded-md border-2 border-slate-900 px-3 py-1 text-xs font-bold hover:bg-slate-900 hover:text-white">Modifier</a>
-                      <form action="categorie_supprimer.php" method="post"><input type="hidden" name="id" value="3"><button type="submit" class="rounded-md bg-red-600 px-3 py-1 text-xs font-bold text-white hover:bg-red-700">Supprimer</button></form>
+                      <a href="modifierback-C.php?id=<?= $categorie->id ?>" class="rounded-md border-2 border-slate-900 px-3 py-1 text-xs font-bold hover:bg-slate-900 hover:text-white">Modifier</a>
+                      <form action="suprimer.php" method="post" onsubmit="return confirm('tu es sure')">
+                        <input type="hidden" name="type" value="categorie">
+                        <input type="hidden" name="id" value="<?= $categorie->id ?>">
+                        <button type="submit" class="rounded-md bg-red-600 px-3 py-1 text-xs font-bold text-white hover:bg-red-700">Supprimer</button></form>
                     </div>
                   </td>
                 </tr>
@@ -276,7 +284,8 @@ catch(PDOException $error){
         <h2 class="text-2xl font-extrabold">Tags</h2>
         <div class="mt-4 grid gap-6 lg:grid-cols-3">
 
-          <form action="ajoute2.php" method="post" class="h-fit rounded-xl bg-white p-5 shadow">
+          <form action="ajoute-T.php" method="post" class="h-fit rounded-xl bg-white p-5 shadow">
+          
             <h3 class="text-lg font-bold">Ajouter / modifier</h3>
             <input type="hidden" name="id" value="">
             <label for="t-nom" class="mb-1 mt-4 block text-sm font-semibold">Nom du tag</label>
@@ -305,8 +314,12 @@ catch(PDOException $error){
                   <td class="px-4 py-3 font-semibold"><?= $tage->nom ?></td>
                   <td class="px-4 py-3">
                     <div class="flex justify-end gap-2">
-                      <a href="tag_modifier.php?id=3" class="rounded-md border-2 border-slate-900 px-3 py-1 text-xs font-bold hover:bg-slate-900 hover:text-white">Modifier</a>
-                      <form action="tag_supprimer.php" method="post"><input type="hidden" name="id" value="3"><button type="submit" class="rounded-md bg-red-600 px-3 py-1 text-xs font-bold text-white hover:bg-red-700">Supprimer</button></form>
+                      <a href="modifierback-T.php?id=<?= $tage->id ?>" class="rounded-md border-2 border-slate-900 px-3 py-1 text-xs font-bold hover:bg-slate-900 hover:text-white">Modifier</a>
+                      <form action="suprimer.php" method="post" onsubmit="return confirm('tu es sure')">
+                          <input type="hidden" name="type" value="tag">
+                          <input type="hidden" name="id" value="<?= $tage->id ?>">
+                          <button type="submit" class="rounded-md bg-red-600 px-3 py-1 text-xs font-bold text-white hover:bg-red-700">Supprimer</button>
+                        </form>
                     </div>
                   </td>
                 </tr>

@@ -5,7 +5,7 @@ USE shopmanager;
 
 CREATE TABLE IF NOT EXIStS categories(
     id INT AUTO_INCREMENT PRIMARY KEY ,
-    nom VARCHAR(255),
+    nom VARCHAR(255) NOT NULL UNIQUE,
     description VARCHAR(1000)
 );
 
@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXIStS produits(
     nom VARCHAR(255) NOT NULL,
     prix DECIMAL(10,2) NOT NULL ,
     quantite INT NOT NULL  ,
-    image  VARBINARY(555) NOT NULL,
+    image  VARCHAR(555) NOT NULL,
     description VARCHAR(1000),
     categorie_id INT NOT NULL ,
     FOREIGN KEY (categorie_id) REFERENCES categories(id) 
@@ -26,7 +26,7 @@ CREATE TABLE IF NOT EXIStS produits(
 
 CREATE TABLE IF NOT EXIStS tages(
     id INT AUTO_INCREMENT PRIMARY KEY ,
-    nom VARCHAR(255)
+    nom VARCHAR(255) NOT NULL UNIQUE
 
 );
 
@@ -81,10 +81,6 @@ INSERT  IGNORE INTO tage_produit (id_produit, id_tage) VALUES
 
 
 
-ALTER TABLE produits MODIFY image VARCHAR(255) NOT NULL ;
-
-
-DELETE FROM produits WHERE ID>12;
 
 
 
