@@ -1,17 +1,7 @@
 
 
 <?php
-$host="localhost";
-$user="root";
-$password="";
-$dbname="shopmanager";
-
-try{
-$sdn="mysql:host=".$host.";dbname=".$dbname;
-
-$pdo = new PDO ($sdn,$user,$password);
-
-$pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE,PDO::FETCH_OBJ);
+require_once "db.php";
 
 $stmta=$pdo->query("SELECT p.*, c.nom AS categorie_nom,
     GROUP_CONCAT(t.nom SEPARATOR ',') AS tags
@@ -28,15 +18,6 @@ $categories=$stmtb->fetchAll();
 
 $stmtc=$pdo->query("SELECT *FROM tages");
 $tages=$stmtc->fetchAll();
-
-
-}
-catch(PDOException $error){
-    echo "database error: " . $error->getMessage();
-    die();
-}
-
-
 
 ?>
 
@@ -91,20 +72,18 @@ catch(PDOException $error){
         <label for="categorie" class="mb-1 block text-sm font-semibold">Catégorie</label>
         <select id="categorie" name="categorie"
           class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-300">
-          <option value="">Toutes les catégories</option>
-          <option value="1">Électronique</option>
-          <option value="2">Maison</option>
-          <option value="3">Sport</option>
+          <?php foreach($categories as $categorie): ?>
+          <option value=" <?= $categorie->id ?>"><?=  $categorie->nom ?></option>
+         <?php endforeach ?>
         </select>
       </div>
       <div>
         <label for="tag" class="mb-1 block text-sm font-semibold">Tag</label>
         <select id="tag" name="tag"
           class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-300">
-          <option value="">Tous les tags</option>
-          <option value="1">Nouveauté</option>
-          <option value="2">Promo</option>
-          <option value="3">Populaire</option>
+        <?php foreach ($tages as $tage): ?>
+          <option value="<?= $tage->id ?>"><?= $tage->nom ?></option>
+          <?php endforeach ?>
         </select>
       </div>
       <div class="flex items-end gap-2">

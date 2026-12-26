@@ -3,7 +3,7 @@
 
 <?php
 
- $pdo= new PDO("mysql:host=localhost;dbname=shopmanager;charset=utf8mb4","root","");
+require_once "db.php";
 
 
  $sqlst=$pdo->prepare(query: "select *from tages where id=?");
@@ -44,7 +44,7 @@ exit;
     <!-- En-tête -->
     <header class="bg-slate-900 shadow-md">
         <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-            <a href="backoffice.html" class="text-2xl font-extrabold text-white">Shop<span class="text-orange-400">Manager</span></a>
+            <a href="sealer.php" class="text-2xl font-extrabold text-white">Shop<span class="text-orange-400">Manager</span></a>
             <p class="text-xs uppercase tracking-wide text-slate-400">Backoffice</p>
         </div>
     </header>

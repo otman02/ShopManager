@@ -1,15 +1,5 @@
 <?php
-$host="localhost";
-$user="root";
-$password="";
-$dbname="shopmanager";
-
-try{
-$sdn="mysql:host=".$host.";dbname=".$dbname;
-
-$pdo = new PDO ($sdn,$user,$password);
-
-$pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE,PDO::FETCH_OBJ);
+require_once("db.php");
 
 $stmt=$pdo->query("SELECT p.*, c.nom AS categorie_nom,
            GROUP_CONCAT(t.nom SEPARATOR ',') AS tags
@@ -30,11 +20,8 @@ $stmt3=$pdo->query("SELECT *FROM tages");
 $tages=$stmt3->fetchAll();
 
 
-}
-catch(PDOException $error){
-    echo "database error: " . $error->getMessage();
-    die();
-}
+
+
 
 
 
@@ -68,10 +55,9 @@ catch(PDOException $error){
       </nav>
     </aside>
 
-    <!-- Contenu -->
     <main class="flex-1 px-4 py-6 md:px-8 h-screen overflow-y-auto">
 
-      <!-- Messages de validation (à afficher avec PHP) -->
+     
       <div class="hidden rounded-lg border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800" role="status">
         Le produit a été enregistré avec succès.
       </div>
@@ -99,11 +85,11 @@ catch(PDOException $error){
         </div>
       </section>
 
-      <!-- Produits -->
+ 
       <section id="produits" class="mt-12 scroll-mt-4">
         <h2 class="text-2xl font-extrabold">Produits</h2>
 
-        <!-- Formulaire produit -->
+     
         <form action="ajouter-P.php" method="post" enctype="multipart/form-data" class="mt-4 rounded-xl bg-white p-5 shadow">
           <h3 class="text-lg font-bold">Ajouter / modifier un produit</h3>
           <input type="hidden" name="id" value="">
@@ -201,10 +187,10 @@ catch(PDOException $error){
                 <td class="px-4 py-3">
                   <div class="flex justify-end gap-2">
                     <a href="modifierback-P.php?id=<?= $produit->id ?>" class="rounded-md border-2 border-slate-900 px-3 py-1 text-xs font-bold hover:bg-slate-900 hover:text-white">Modifier</a>
-                    <form action="suprimer.php" method="post">
+                    <form action="suprimer.php" method="post" onsubmit="return confirm ('tu es sure') ">
                        <input type="hidden" name="type" value="produit">
                       <input type="hidden" name="id" value="<?= $produit->id ?>">
-                      <button type="produit" class="rounded-md bg-red-600 px-3 py-1 text-xs font-bold text-white hover:bg-red-700">Supprimer</button>
+                      <button type="submit" class="rounded-md bg-red-600 px-3 py-1 text-xs font-bold text-white hover:bg-red-700">Supprimer</button>
                     </form>
                   </div>
                 </td>

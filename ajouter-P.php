@@ -2,7 +2,11 @@
 
 
 <?php
-$pdo = new PDO("mysql:host=localhost;dbname=shopmanager;charset=utf8mb4", "root", "");
+require_once "db.php";
+
+if (empty($_POST["nom"]) || ($_POST["prix"] ?? "")===0 ||  ($_POST["quantite"] ?? "")===""){
+    die("nom ,prix,quantite");
+}
 
 $extension= strtolower(pathinfo($_FILES["image"]["name"] ?? "", PATHINFO_EXTENSION));
 

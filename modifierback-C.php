@@ -1,7 +1,7 @@
 
 
  <?php   
- $pdo= new PDO("mysql:host=localhost;dbname=shopmanager;charset=utf8mb4","root","");
+require_once "db.php";
 
 
  $sqlst=$pdo->prepare(query: "select *from categories where id=?");
@@ -61,13 +61,8 @@ exit;
 
     
         <form method="post" class="w-full max-w-md space-y-4 rounded-xl bg-white p-6 shadow-lg">
-            <h1 class="text-2xl font-extrabold text-slate-900">Modifier le produit</h1>
+            <h1 class="text-2xl font-extrabold text-slate-900">Modifier le categorie</h1>
 
-             <div>
-                
-                <input type="hidden" id="nom" name="nom" value="<?=$categorie->id ?>" required
-                       class="w-full rounded-md border border-slate-300 px-3 py-2 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-300">
-            </div>
 
             <div>
                 <label for="nom" class="mb-1 block text-sm font-semibold">Nom</label>

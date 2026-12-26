@@ -1,5 +1,5 @@
 <?php 
-$pdo= new PDO("mysql:host=localhost;dbname=shopmanager;charset=utf8mb4","root","");
+require_once "db.php";
 
 $id=$_POST["id"];
 $type=$_POST["type"];
@@ -11,7 +11,7 @@ try {
 
 
 }catch(PDOException $err){
-    die;
+    die("vous peuvez pas le supprimer ");
 }}
 if ($type=="tag"){
 $stmt=$pdo->prepare("DELETE FROM tage_produit WHERE id_tage = ?");

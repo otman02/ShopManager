@@ -1,5 +1,5 @@
 <?php 
-$pdo= new PDO("mysql:host=localhost;dbname=shopmanager;charset=utf8mb4","root","");
+require_once "db.php";
 
 $tage_name=trim($_POST["nom"] ?? "");
 if ($tage_name !=""){

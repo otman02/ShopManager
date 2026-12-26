@@ -1,51 +1,7 @@
 <?php
-$host="localhost";
-$user="root";
-$password="";
-$dbname="shopmanager";
+require_once "db.php";
 
-try{
-$sdn="mysql:host=".$host.";dbname=".$dbname;
-
-$pdo = new PDO ($sdn,$user,$password);
-
-$pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE,PDO::FETCH_OBJ);
-
-$stmt=$pdo->query("SELECT p.*, c.nom AS categorie_nom,
-           GROUP_CONCAT(t.nom SEPARATOR ',') AS tags
-    FROM produits p
-    LEFT JOIN categories c ON c.id = p.categorie_id
-    LEFT JOIN tage_produit tp ON tp.id_produit = p.id
-    LEFT JOIN tages t ON t.id = tp.id_tage
-    GROUP BY p.id, c.nom
-    
-    ");
-
-$produits=$stmt->fetchAll();
-
-$stmt2=$pdo->query("SELECT *FROM categories");
-$categories=$stmt2->fetchAll();
-
-$stmt3=$pdo->query("SELECT *FROM tages");
-$tages=$stmt3->fetchAll();
-
-
-}
-catch(PDOException $error){
-    echo "database error: " . $error->getMessage();
-    die();
-}
-
-
-
-?>
-
-
-
-
-<?php
-$pdo= new PDO("mysql:host=localhost;dbname=shopmanager;charset=utf8mb4","root","");
-
+$categories=$pdo->query("SELECT *FROM categories")->fetchAll();
 
  $sqlst=$pdo->prepare(query: "SELECT *FROM produits where id=?");
 $id= $_GET["id"];
@@ -79,13 +35,18 @@ if (!move_uploaded_file($_FILES["image"]["tmp_name"],$image)){
      
        $p_description=trim($_POST["description"] ?? "");
 
-
-   
-       echo $p_categorie;
-
 if ($p_name !="" && $p_description!="" && $p_prix!="" && $p_quantite!=""){
     $stmt=$pdo->prepare("UPDATE produits SET nom=?,description=?,prix=? ,quantite=? ,categorie_id=?, image=? where id=?");
     $stmt->execute([$p_name,$p_description,$p_prix,$p_quantite,$p_categorie, $image,$id]);
+
+    $request=$pdo->prepare("DELETE FROM tage_produit WHERE id_produit=?");
+    $request->execute([$id]);
+
+    $request =$pdo->prepare("INSERT INTO tage_produit (id_produit,id_tage) VALUES (?,?)");
+    foreach ($_POST["tags"] ?? [] AS $tag){
+        $request->execute([$id,$tag]);
+    }
+
 
 
 
@@ -115,10 +76,10 @@ exit;
 </head>
 <body class="min-h-screen bg-slate-100 text-slate-800 antialiased">
 
-    <!-- En-tête -->
+
     <header class="bg-slate-900 shadow-md">
         <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-            <a href="backoffice.html" class="text-2xl font-extrabold text-white">Shop<span class="text-orange-400">Manager</span></a>
+            <a href="sealer.php" class="text-2xl font-extrabold text-white">Shop<span class="text-orange-400">Manager</span></a>
             <p class="text-xs uppercase tracking-wide text-slate-400">Backoffice</p>
         </div>
     </header>
@@ -156,8 +117,8 @@ exit;
                     <select id="categorie" name="categorie_id" required
                             class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-300">
                       <?php foreach($categories as $categorie): ?>
-                     <option value="<?= $categorie->id ?>"><?= $categorie->nom ?></option>
-                      <?php endforeach ?>
+                     <option value="<?= $categorie->id ?>" <?= $categorie->id ==$produit->categorie_id ? "selected" : ""?>><?= $categorie->nom ?></option>
+                     <?php endforeach?>
                     </select>
                     <p class="mt-1 hidden text-sm text-red-600">Choisissez une catégorie.</p>
                 </div>
