@@ -189,7 +189,7 @@ catch(PDOException $error){
                 <td class="px-4 py-3 font-semibold"><?= $produit->nom?></td>
                 <td class="px-4 py-3"><?= $produit->categorie_nom ?></td>
                 <td class="px-4 py-3">
-                  <span class="rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-semibold text-indigo-700">Populaire</span>
+                
                   <?php if ($produit->tags):?>
                   <?php foreach (explode(",", $produit->tags) as $tage):?>
                   <span class="rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-semibold text-indigo-700"><?= $tage ?></span>
@@ -200,10 +200,11 @@ catch(PDOException $error){
                 <td class="px-4 py-3 font-semibold"><?= $produit->quantite ?> pièces</td>
                 <td class="px-4 py-3">
                   <div class="flex justify-end gap-2">
-                    <a href="produit_modifier.php?id=<?= $produit->id ?>" class="rounded-md border-2 border-slate-900 px-3 py-1 text-xs font-bold hover:bg-slate-900 hover:text-white">Modifier</a>
-                    <form action="produit_supprimer.php" method="post">
+                    <a href="modifierback-P.php?id=<?= $produit->id ?>" class="rounded-md border-2 border-slate-900 px-3 py-1 text-xs font-bold hover:bg-slate-900 hover:text-white">Modifier</a>
+                    <form action="suprimer.php" method="post">
+                       <input type="hidden" name="type" value="produit">
                       <input type="hidden" name="id" value="<?= $produit->id ?>">
-                      <button type="submit" class="rounded-md bg-red-600 px-3 py-1 text-xs font-bold text-white hover:bg-red-700">Supprimer</button>
+                      <button type="produit" class="rounded-md bg-red-600 px-3 py-1 text-xs font-bold text-white hover:bg-red-700">Supprimer</button>
                     </form>
                   </div>
                 </td>

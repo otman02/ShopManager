@@ -1,25 +1,4 @@
-<?php
 
-$pdo= new PDO("mysql:host=localhost;dbname=shopmanager;charset=utf8mb4","root","");
-
-// $produit_name=trim($_POST["nom"] ?? "");
-// $produit_prix=trim($_POST["prix"] ?? "");
-// $produit_quantite=trim($_POST["quantite"] ?? "");
-// $produit_categorie=trim($_POST["categorie"] ?? "");
-// $produit_image=$_FILES["image"] ?? "";
-// $produit_description=trim($_POST["description"] ?? "");
-// $produit_tage=trim($_POST["tage"] ?? "");
-
-// // $imagename=$_FILES["image"]["name"]
-
-
-// print_r($produit_image["name"]) ;
-
-
-
-
-
-?>
 
 
 <?php
@@ -27,7 +6,7 @@ $pdo = new PDO("mysql:host=localhost;dbname=shopmanager;charset=utf8mb4", "root"
 
 $extension= strtolower(pathinfo($_FILES["image"]["name"] ?? "", PATHINFO_EXTENSION));
 
-if (($_FILES["image"]["error"] ?? 4) !=0 || !in_array($extension,["jpg", "jpeg","png", "webp"])) {
+if (($_FILES["image"]["error"] ?? 4) !=0 || !in_array($extension,["jpg", "jpeg","png", "webp","jfif"])) {
     die("choisissez une image valide ");
 }
 $image = "images/" .uniqid() . "." . $extension;

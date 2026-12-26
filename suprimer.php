@@ -21,6 +21,14 @@ $stmt=$pdo->prepare("DELETE FROM tages WHERE id =?");
 $stmt->execute([$id]);
 
 }
+if ($type=="produit"){
+$stmt=$pdo->prepare("DELETE FROM tage_produit WHERE id_produit = ?");
+$stmt->execute([$id]);
+
+$stmt=$pdo->prepare("DELETE FROM Produits WHERE id =?");
+$stmt->execute([$id]);
+
+}
 
 header( "location: sealer.php");
 exit;
